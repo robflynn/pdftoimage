@@ -85,15 +85,15 @@ module PDFToImage
             cmd = "pdfinfo -f #{page} -l #{page} #{Shellwords.escape(filename)} | grep -a Page"
             output = exec(cmd)
 
-            matches = /^Page.*?size:.*?(\d+).*?(\d+)/.match(output)
+            matches = /^Page.*?size:\D*?(?<width>\d+(:?\.\d+)?)\D*?(?<height>\d+(:?\.\d+)?)/.match(output)
             if matches.nil?
                 raise PDFError, "Unable to determine page size."
             end
 
             scale = 2.08333333333333333
             dimension = {
-                width: (matches[1].to_i * scale).to_i,
-                height: (matches[2].to_i * scale).to_i
+                width: (matches[:width].to_f * scale).to_i,
+                height: (matches[:height].to_f * scale).to_i
             }
 
             dimension
