@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com).
 
+## [0.3.3] - 2026-12-03
+
+### Fixed
+- Correctly parse fractional page dimensions reported by `pdfinfo` when calculating pixel dimensions (#21) — thanks @Baplar
+
 ## [0.3.2] - 2026-06-27
 
 ### Changed
@@ -31,17 +36,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com).
 ## [0.2.1] - 2025-04-08
 
 ### Fixed
-- "Error determining page count" (#13)
-- Updated shellwords dependency to 0.2.0+ (#7)
+- "Error determining page count" (#13) — thanks @abramovks
+- Updated shellwords dependency to 0.2.0+ (#7) — thanks @ivanFigurenko
 
 ## [0.2.0] - 2023-04-20
 
 ### Fixed
-- Use of deprecated `File.exists?` method (#4)
-- File paths are now escaped to properly handle spaces and special characters (#3)
+- Use of deprecated `File.exists?` method (#4) — thanks @Thornolf
+- File paths are now escaped to properly handle spaces and special characters (#3) — thanks @drnic
 
 ### Added
-- Specifying dpi resolution is now supported (#5)
+- Specifying dpi resolution is now supported (#5) — thanks @lehf
 
 ## [0.1.7] - 2018-05-01
 
