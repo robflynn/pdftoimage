@@ -85,7 +85,7 @@ module PDFToImage
             cmd = "pdfinfo -f #{page} -l #{page} #{Shellwords.escape(filename)} | grep -a Page"
             output = exec(cmd)
 
-            matches = /^Page.*?size:\D*?(?<width>\d+(:?\.\d+)?)\D*?(?<height>\d+(:?\.\d+)?)/.match(output)
+            matches = /^Page.*?size:\D*?(?<width>\d+(?:\.\d+)?)\D*?(?<height>\d+(?:\.\d+)?)/.match(output)
             if matches.nil?
                 raise PDFError, "Unable to determine page size."
             end

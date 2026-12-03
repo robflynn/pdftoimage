@@ -23,6 +23,29 @@ describe PDFToImage do
     #    end
     #  end
 
+    describe "page dimensions" do
+        [
+            ["283.46 x 425.2", 590, 885],
+            ["612 x 792", 1275, 1650],
+            ["283.46 x 792", 590, 1650],
+            ["612 x 425.9", 1275, 887]
+        ].each do |size, width, height|
+            it "should scale #{size} points to pixel dimensions" do
+                allow(PDFToImage).to receive(:exec)
+                    .with("pdfinfo spec/3pages.pdf | grep -a Pages")
+                    .and_return("Pages:           1\n")
+                expect(PDFToImage).to receive(:exec)
+                    .with("pdfinfo -f 1 -l 1 spec/3pages.pdf | grep -a Page")
+                    .and_return("Pages:           1\nPage    1 size:  #{size} pts\nPage    1 rot:   0\n")
+
+                page = PDFToImage.open('spec/3pages.pdf').first
+
+                expect(page.width).to eq(width)
+                expect(page.height).to eq(height)
+            end
+        end
+    end
+
     describe "3pages.pdf" do
         it "should have three pages" do
             @pages = PDFToImage.open('spec/3pages.pdf')
